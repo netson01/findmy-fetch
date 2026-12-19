@@ -164,7 +164,7 @@ def load_alignment() -> dict:
 
 
 def save_alignment(accessories) -> None:
-    stored = {}
+    stored = load_alignment()
     for name, accessory in accessories:
         stored[name] = {
             "alignment_index": accessory._alignment_index,
@@ -195,6 +195,9 @@ def load_accessories(env: dict[str, str]):
         if saved.get("alignment_date"):
             paired_at = datetime.fromisoformat(saved["alignment_date"])
             index = int(saved.get("alignment_index") or 0)
+        elif data.get("alignment_unix"):
+            paired_at = datetime.fromtimestamp(int(data["alignment_unix"]), timezone.utc)
+            index = int(data.get("alignment_index") or 0)
         else:
             paired_at = datetime.now(timezone.utc) - timedelta(days=180)
             index = 0
@@ -288,7 +291,7 @@ def collect(account, name, accessory, days=7):
         print(f"{name}: окно до индекса {top}, отчётов {len(reports)}")
         if reports:
             # alignment is now near the data; take the full requested range from here
-            return history_window(account, accessory, days) if days > 7 else reports
+            return history_window(account, accessory, days)
     return []
 
 
