@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+account.json
+prov_data.json
+alignment.json
+.agent.lock
+bin/
+ext/
+state/
+vendor/
+.keys/

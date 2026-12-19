@@ -1,0 +1,16 @@
+diff --git a/findmy/reports/account.py b/findmy/reports/account.py
+index 6d231f8..ba40d81 100644
+--- a/findmy/reports/account.py
++++ b/findmy/reports/account.py
+@@ -993,8 +993,10 @@ class AsyncAppleAccount(BaseAppleAccount):
+         headers = {
+             "Content-Type": "text/x-xml-plist",
+             "Accept": "*/*",
+-            "User-Agent": "akd/1.0 CFNetwork/978.0.7 Darwin/18.7.0",
++            "User-Agent": self._anisette.user_agent,
+             "X-MMe-Client-Info": self._anisette.client,
++            # Apple's edge answers 503 unless the machine ID is also an HTTP header (PR #279 report).
++            "X-Apple-I-MD-M": cpd["X-Apple-I-MD-M"],
+         }
+ 
+         resp = await self._http.post(

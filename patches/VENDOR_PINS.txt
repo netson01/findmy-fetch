@@ -1,0 +1,4 @@
+FindMy.py f2d24c86c3357f93cc19dd605fa9dc34d6d1b1c6 branch=pr279
+Anisette.py 627c9c663062bd872182b653113759c9d66b7e13 branch=pr6
+os-findmy-e d4d2a832baf47d1cf43d989879950ac2aec45f47
+CoreADI.x86_64 sha256 2eafc3c79c7f41a8afbfbeaaf23ee5dab5ad5bda55ec8e54dbc0ddf1d20ce630
